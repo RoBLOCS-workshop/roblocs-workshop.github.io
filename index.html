@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoBLOCS @ CVPR 2027</title>
+<meta name="description" content="RoBLOCS: Robot Benchmarks that are Living, Open and Community-Sourced. A half-day workshop at CVPR 2027 in Seattle with the PvE Challenge, Policies vs. Environments.">
+<meta property="og:title" content="RoBLOCS @ CVPR 2027">
+<meta property="og:description" content="The PvE Challenge: build robot tasks, or build the policy that solves them. Half-day workshop at CVPR 2027 in Seattle.">
+<meta property="og:url" content="https://roblocs-workshop.github.io/">
+<link rel="canonical" href="https://roblocs-workshop.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://roblocs-workshop.github.io/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page-grid">
+<header class="side">
+  <a class="mark" href="#top">RoBLOCS</a>
+  <nav aria-label="Main">
+    <a href="#challenge">Challenge</a>
+    <a href="#join">How to take part</a>
+    <a href="#dates">Dates</a>
+    <a href="#demo">Demo task</a>
+    <a href="#awards">Awards</a>
+    <a href="#speakers">Speakers</a>
+    <a href="#program">Program</a>
+    <a href="#faq">Questions</a>
+    <a href="#organizers">Organizers</a>
+    <a href="#contact">Contact</a>
+    <a class="page" href="rules.html">Challenge rules</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img class="bg" src="assets/img/hero-poster.webp" width="1200" height="676" alt="In DigiArena, a simulated robot arm lifts a soda can over a blue plate on a round table, inside a 3D capture of a bright atrium.">
+  <video class="bg" id="hero-video" autoplay muted loop playsinline poster="assets/img/hero-poster.webp" aria-hidden="true"><source src="assets/video/hero.mp4" type="video/mp4"></video>
+  <div class="over">
+    <h1>RoBLOCS</h1>
+    <p class="full">Robot Benchmarks that are Living, Open and Community-Sourced</p>
+    <p>CVPR 2027 workshop and challenge<br>June 20 or 21, Seattle, USA</p>
+    <p class="count" id="count" hidden></p>
+  </div>
+  <button class="pause" id="hero-pause" type="button" hidden>Pause</button>
+</section>
+
+<!-- CHALLENGE -->
+<section id="challenge">
+  <h2>Policies vs. Environments</h2>
+  <div class="text">
+    <p>Robot policies improve faster than fixed benchmarks can follow. RoBLOCS lets the people who use robots build the tasks, and turns that into a challenge: some teams build tasks, others build policies to solve them, and everyone meets in one final evaluation.</p>
+    <p>Enter one track or both. The <a href="rules.html">challenge rules</a> have the details.</p>
+  </div>
+  <div class="two">
+    <article>
+      <img src="assets/img/track-task.webp" width="960" height="600" alt="A scene being built in DigiArena: objects on a table, with handles for moving them" loading="lazy">
+      <h3>Task Track</h3>
+      <p>Build tasks that separate strong policies from weak ones. You work in the browser, with nothing to install, and solve your own task first to prove it can be done. Up to 10 tasks per team.</p>
+    </article>
+    <article>
+      <img src="assets/img/track-policy.webp" width="960" height="600" alt="The robot arm holds the can above the plate" loading="lazy">
+      <h3>Policy Track</h3>
+      <p>Build the policy that solves every accepted task. Enter one network trained on shared data (Constrained), any method and any data (Unconstrained), or both.</p>
+    </article>
+  </div>
+  <h3 class="sub">Five capabilities to test</h3>
+  <p class="text">Every task carries one label. In the policy ranking all five count equally, so a specialist cannot win on one capability alone.</p>
+  <dl class="rows">
+      <div><dt>Generalization</dt><dd>New backgrounds, lighting, clutter, objects and layouts</dd></div>
+      <div><dt>Precision</dt><dd>Fine placement and stable contact under tight tolerances</dd></div>
+      <div><dt>Long-Horizon</dt><dd>Many dependent steps, and recovery when one goes wrong</dd></div>
+      <div><dt>Memory</dt><dd>The right action depends on something seen earlier</dd></div>
+      <div><dt>Open</dt><dd>A task kept secret until the final evaluation</dd></div>
+  </dl>
+</section>
+
+<!-- HOW TO TAKE PART -->
+<section id="join">
+  <h2>How to take part</h2>
+  <p class="text">Registration opens on January 15. Questions before then, or an idea for a task? <a href="mailto:linzili111666@sjtu.edu.cn">Write to us</a>.</p>
+  <div class="two">
+    <div>
+      <h3>With a task</h3>
+      <ol class="steps">
+        <li><h4>Register your team</h4><p>From January 15</p></li>
+        <li><h4>Build it</h4><p>Compose a scene in DigiArena, write the instruction and define what counts as success.</p></li>
+        <li><h4>Solve it yourself</h4><p>Steer the robot or write a script. Your successful runs become training demonstrations. Tasks are due on March 7.</p></li>
+        <li><h4>Pass the review</h4><p>Organizers check every task by March 21, then the pool is frozen.</p></li>
+        <li><h4>Get your score</h4><p>It is high when the best policies solve your task and most others do not.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h3>With a policy</h3>
+      <ol class="steps">
+        <li><h4>Register your team</h4><p>From January 15</p></li>
+        <li><h4>Train on the released tasks</h4><p>They come out on March 22 with demonstrations. Open tasks stay secret until the end.</p></li>
+        <li><h4>Climb the development leaderboard</h4><p>Connect your policy through the DigiArena SDK, up to three runs per day.</p></li>
+        <li><h4>Freeze your policy</h4><p>By May 16</p></li>
+        <li><h4>Face the final evaluation</h4><p>Every policy meets every task on hidden tests, scored on the server.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- DATES -->
+<section id="dates">
+  <h2>Dates</h2>
+  <dl class="rows when">
+      <div data-d="2027-01-15" data-what="registration opens"><dt>January 15</dt><dd>Launch and registration</dd></div>
+      <div data-d="2027-03-07" data-due data-what="tasks are due"><dt>March 7</dt><dd>Tasks due</dd></div>
+      <div data-d="2027-03-22" data-what="tasks are released"><dt>March 22</dt><dd>Tasks released to policy teams</dd></div>
+      <div data-d="2027-05-16" data-due data-what="policies are due"><dt>May 16</dt><dd>Policies due</dd></div>
+      <div data-d="2027-05-28" data-what="the results"><dt>May 28</dt><dd>Results and finalists</dd></div>
+      <div data-d="2027-06-20" data-end="2027-06-21" data-what="the workshop"><dt>June 20 or 21</dt><dd>Workshop in Seattle</dd></div>
+  </dl>
+  <p class="note">Challenge deadlines are Anywhere on Earth. The SDK, seed tasks and baselines are planned for the launch.</p>
+</section>
+
+<!-- DEMO TASK -->
+<section id="demo">
+  <h2>What a task looks like</h2>
+  <p class="text">This demo was made in DigiArena, the browser platform behind the challenge. The robot has to put a soda can on a plate, in a 3D capture of a real atrium.</p>
+  <video class="walk" controls muted playsinline preload="none" poster="assets/img/walkthrough-poster.webp" width="1280" height="720" aria-label="Screen recording, sped up: a task is built in DigiArena and solved"><source src="assets/video/walkthrough.mp4" type="video/mp4"></video>
+  <ul class="shots">
+      <li><img src="assets/gallery/1-capture.webp" width="960" height="720" alt="A robot arm at a round table in a wide captured atrium" loading="lazy"><h3>Start from a real space</h3><p class="soft">Load a 3D capture and place the robot.</p></li>
+      <li><img src="assets/gallery/2-scene.webp" width="960" height="720" alt="A can, a plate, a cup, a plant and a box on the table" loading="lazy"><h3>Add objects</h3><p class="soft">Drag a can, a plate and a few distractors into place.</p></li>
+      <li><img src="assets/gallery/3-success.webp" width="960" height="720" alt="The editor with two stages: pick up the soda can, place it on the plate" loading="lazy"><h3>Define success</h3><p class="soft">The can is grasped, then rests on the plate.</p></li>
+      <li><img src="assets/gallery/4-done.webp" width="960" height="720" alt="The can stands on the plate and both stages are ticked" loading="lazy"><h3>Solve it</h3><p class="soft">Steer the robot from your keyboard until both stages pass.</p></li>
+  </ul>
+  <p class="note">Frames from a DigiArena demo, not a challenge task. The video is sped up and has no sound.</p>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <h2>Awards</h2>
+  <dl class="rows">
+      <div><dt>Best Task</dt><dd>Overall, and one for each of the five capabilities</dd></div>
+      <div><dt>Best Policy</dt><dd>One for Constrained, one for Unconstrained</dd></div>
+      <div><dt>On-site awards</dt><dd>Presented at the workshop</dd></div>
+      <div><dt>For every team</dt><dd>A poster at the workshop and co-authorship of the joint report on arXiv. Your name stays on every task you build, and you keep the copyright</dd></div>
+  </dl>
+  <p class="note">Prizes will be announced once sponsors are confirmed.</p>
+</section>
+
+<!-- SPEAKERS -->
+<section id="speakers">
+  <h2>Speakers</h2>
+  <ul class="speakers plain">
+      <li><a href="https://www.umariqbal.info/"><h3>Umar Iqbal</h3></a><p>NVIDIA Research</p><p class="soft">Senior Research Manager</p></li>
+      <li><a href="https://people.eecs.berkeley.edu/~kanazawa/"><h3>Angjoo Kanazawa</h3></a><p>UC Berkeley</p><p class="soft">Associate Professor</p></li>
+      <li><a href="https://ranjaykrishna.com"><h3>Ranjay Krishna</h3></a><p>University of Washington</p><p class="soft">Assistant Professor</p></li>
+      <li><a href="https://sites.google.com/view/showlab"><h3>Mike Zheng Shou</h3></a><p>National University of Singapore</p><p class="soft">Associate Professor</p></li>
+      <li><a href="https://sites.google.com/view/yanan-wang"><h3>Yanan Wang</h3></a><p>KDDI Research</p><p class="soft">Research Scientist</p></li>
+      <li><a href="https://jiajunwu.com"><h3>Jiajun Wu</h3></a><p>Stanford University</p><p class="soft">Assistant Professor</p></li>
+  </ul>
+</section>
+
+<!-- PROGRAM -->
+<section id="program">
+  <h2>Program</h2>
+  <p class="text">Six invited talks, the challenge results and a panel, in about four hours. The program is preliminary, and start times follow once CVPR sets the slot.</p>
+  <dl class="rows">
+      <div><dt>5 min</dt><dd>Opening</dd></div>
+      <div><dt>40 min</dt><dd>Invited talks 1 and 2</dd></div>
+      <div><dt>25 min</dt><dd>Challenge season results<p class="soft">Overview, awards and short talks by the winners</p></dd></div>
+      <div><dt>20 min</dt><dd>Invited talk 3</dd></div>
+      <div><dt>45 min</dt><dd>Coffee and posters<p class="soft">Teams from both tracks show their work</p></dd></div>
+      <div><dt>60 min</dt><dd>Invited talks 4 to 6</dd></div>
+      <div><dt>15 min</dt><dd>On-site round results<p class="soft">Finalist policies meet tasks they have never seen</p></dd></div>
+      <div><dt>30 min</dt><dd>Panel<p class="soft">Embodied policies and their evaluation in the agentic era</p></dd></div>
+  </dl>
+  <h3 class="sub">Topics</h3>
+  <ul class="topics">
+    <li>Benchmarks that keep up with policies</li>
+    <li>Community-built tasks and quality control</li>
+    <li>AI-assisted task authoring and real-to-sim</li>
+    <li>Task validity and difficulty</li>
+    <li>From simulation to the real world</li>
+    <li>Adapting policies to new tasks</li>
+    <li>Safety, privacy and licensing</li>
+  </ul>
+</section>
+
+<!-- QUESTIONS -->
+<section id="faq">
+  <h2>Questions</h2>
+  <div class="two faq">
+    <div><h3>Do I need a robot?</h3><p>No. Everything runs in simulation. You can build and solve a task in the browser, without simulation experience.</p></div>
+    <div><h3>Where does my policy run?</h3><p>On your own hardware. It connects to the tasks through the DigiArena SDK.</p></div>
+    <div><h3>Can one team enter both tracks?</h3><p>Yes. You can also enter both policy sub-tracks, with one entry in each.</p></div>
+    <div><h3>May I use pretrained models and extra data?</h3><p>Any declared pretrained model is fine. The Constrained sub-track adds only the released demonstrations and public data. Unconstrained allows any data you declare.</p></div>
+    <div><h3>Can we just make an impossible task?</h3><p>It would score zero, and so would a task that everybody solves. You also have to solve your task yourself before it is accepted.</p></div>
+    <div><h3>Who owns the tasks?</h3><p>You do. Accepted tasks carry your name and are released under CC BY 4.0, so others can build on them.</p></div>
+    <div><h3>Can I submit a paper?</h3><p>There is no paper track. The season is written up in a joint report on arXiv, with the participating teams as co-authors.</p></div>
+    <div><h3>What happens after the season?</h3><p>The 2027 tasks are frozen as a stable benchmark, while a living one keeps taking new tasks every quarter.</p></div>
+  </div>
+</section>
+
+<!-- ORGANIZERS -->
+<section id="organizers">
+  <h2>Organizers</h2>
+  <ul class="people">
+      <li><span>Zili Lin</span><p class="soft">Shanghai Jiao Tong University, EIT</p></li>
+      <li><a href="https://apollo-lab-yale.github.io/team/">Xiatao Sun</a><p class="soft">Yale University, Digients Tech</p></li>
+      <li><span>Shengyang Zhao</span><p class="soft">Institute of Digital Twin</p></li>
+      <li><a href="https://arlo0o.github.io/libohan.github.io/">Bohan Li</a><p class="soft">Shanghai Jiao Tong University, EIT</p></li>
+      <li><a href="https://liangxuy.github.io">Liang Xu</a><p class="soft">Shanghai Jiao Tong University, EIT</p></li>
+      <li><span>Yuyang Zhang</span><p class="soft">Shanghai Jiao Tong University, EIT</p></li>
+      <li><a href="https://euron-zc.github.io/">Yurun Chen</a><p class="soft">Shanghai Jiao Tong University, EIT</p></li>
+      <li><a href="https://wentao.live/">Wentao Zhu</a><p class="soft">EIT</p></li>
+      <li><a href="https://yfeng95.github.io">Yao Feng</a><p class="soft">Stanford University, incoming at Tsinghua University</p></li>
+      <li><a href="https://jianghanxiao.github.io">Hanxiao Jiang</a><p class="soft">Columbia University</p></li>
+      <li><a href="https://friedrichyuan.github.io/">Mingqi Yuan</a><p class="soft">The University of Hong Kong</p></li>
+      <li><a href="https://yiyiliao.github.io/">Yiyi Liao</a><p class="soft">Zhejiang University</p></li>
+      <li><a href="https://dingmyu.github.io/">Mingyu Ding</a><p class="soft">UNC Chapel Hill</p></li>
+      <li><a href="https://ymy4323460.github.io">Mengyue Yang</a><p class="soft">University of Bristol</p></li>
+      <li><a href="https://engineering.yale.edu/research-and-faculty/faculty-directory/daniel-rakita">Daniel Rakita</a><p class="soft">Yale University</p></li>
+      <li><a href="https://realjoshqsun.github.io/">Josh Qixuan Sun</a><p class="soft">University of Waterloo</p></li>
+      <li><a href="https://markcrowley.ca/">Mark Crowley</a><p class="soft">University of Waterloo</p></li>
+      <li><a href="https://jinx-ustc.github.io/jinxin.github.io">Xin Jin</a><p class="soft">EIT</p></li>
+      <li><a href="https://faculty.eitech.edu.cn/cs/cwj/main.htm">Wenjun (Kevin) Zeng</a><p class="soft">EIT</p></li>
+  </ul>
+  <p class="note">EIT is the Eastern Institute of Technology, Ningbo. DigiArena is developed by Digients Tech.</p>
+</section>
+
+<!-- CONTACT, SPONSORS -->
+<section id="contact">
+  <h2>Contact</h2>
+  <dl class="rows">
+      <div><dt>Organizers</dt><dd>Zili Lin, <a href="mailto:linzili111666@sjtu.edu.cn">linzili111666@sjtu.edu.cn</a><br>Xin Jin, <a href="mailto:jinxin@eitech.edu.cn">jinxin@eitech.edu.cn</a></dd></div>
+      <div><dt>Sponsors</dt><dd>We are looking for partners to support prizes and student travel awards</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer><p>RoBLOCS 2027</p><p><a href="rules.html">Challenge rules</a> <a href="https://cvpr.thecvf.com/Conferences/2027">CVPR 2027</a> <a href="https://digiarena.org">DigiArena</a></p></footer>
+</div>
+
+<script>
+// Pause button for the hero clip. People who turn off motion get the still image.
+(function () {
+  var v = document.getElementById('hero-video'), b = document.getElementById('hero-pause');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  function label() { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' background video'); }
+  b.hidden = false; label();
+  v.addEventListener('play', label); v.addEventListener('pause', label);
+  b.addEventListener('click', function () { if (v.paused) { v.play().catch(function () {}); } else { v.pause(); } });
+})();
+// Counts down to the first date that is still ahead. Deadlines run until the day has ended Anywhere on Earth
+// (12:00 UTC the day after). The other dates count whole days on the visitor's own calendar.
+(function () {
+  var DAY = 864e5, rows = [].slice.call(document.querySelectorAll('.when > div')), hero = document.getElementById('count');
+  function n(k, unit) { return k + ' ' + unit + (k === 1 ? '' : 's'); }
+  function show() {
+    var now = Date.now(), t = new Date(now), today = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()), next = null;
+    rows.forEach(function (r) {
+      var d = Date.parse(r.dataset.end || r.dataset.d),
+        past = 'due' in r.dataset ? d + 1.5 * DAY <= now : d < today;
+      r.classList.toggle('past', past);
+      if (!past && !next) { next = r; }
+    });
+    hero.hidden = !next;
+    if (!next) { return; }
+    var d = Date.parse(next.dataset.d), days = Math.round((d - today) / DAY), line = next.dataset.what;
+    if ('due' in next.dataset) {
+      var text, min = Math.max(1, Math.ceil((d + 1.5 * DAY - now) / 6e4)), a = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60);
+      text = a ? n(a, 'day') + (h ? ' ' + n(h, 'hour') : '') : (h ? n(h, 'hour') + ' ' : '') + n(min % 60, 'minute');
+      line = text + ' until ' + line;
+    } else if (next.dataset.end) {
+      line = days > 1 ? 'About ' + n(days, 'day') + ' until ' + line : 'See you at ' + line;
+    } else {
+      line = days > 0 ? n(days, 'day') + ' until ' + line : line.charAt(0).toUpperCase() + line.slice(1) + (/^the /.test(line) ? ' are out today' : ' today');
+    }
+    hero.textContent = line;
+  }
+  show();
+  setInterval(show, 3e4);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PvE Challenge rules | RoBLOCS @ CVPR 2027</title>
+<meta name="description" content="Rules of the RoBLOCS PvE (Policies vs. Environments) Challenge at CVPR 2027: tracks, dates, scoring, safeguards and licenses.">
+<meta property="og:title" content="PvE Challenge rules, RoBLOCS @ CVPR 2027">
+<meta property="og:description" content="Tracks, dates, scoring, safeguards and licenses of the 2027 season.">
+<meta property="og:url" content="https://roblocs-workshop.github.io/rules.html">
+<link rel="canonical" href="https://roblocs-workshop.github.io/rules.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://roblocs-workshop.github.io/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page-grid">
+<header class="side">
+  <a class="mark" href="index.html">RoBLOCS</a>
+  <nav aria-label="On this page">
+    <a href="#tracks">Tracks</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#task-track">Task Track</a>
+    <a href="#policy-track">Policy Track</a>
+    <a href="#scoring">Scoring</a>
+    <a href="#season">Season</a>
+    <a href="#data">Data and licenses</a>
+    <a href="#conduct">Content and privacy</a>
+    <a class="page" href="index.html">Workshop home</a>
+  </nav>
+</header>
+
+<main id="main" class="rules">
+<section class="title" id="top">
+  <h1>PvE Challenge rules</h1>
+  <p>The 2027 season of Policies vs. Environments</p>
+</section>
+
+<section id="tracks">
+  <h2>Two tracks, one evaluation</h2>
+  <p class="text">Task Track teams build tasks. Policy Track teams solve them. Each task is a Gym-style environment. Enter either track, or both.</p>
+  <ul>
+    <li><b>Task Track:</b> up to 10 tasks per team, at most 3 per category.</li>
+    <li><b>Policy Track, Constrained:</b> one end-to-end policy network, unchanged on every task, trained on the same released demonstrations plus public data.</li>
+    <li><b>Policy Track, Unconstrained:</b> any method and any data, from per-task models to agents with planners and tools.</li>
+  </ul>
+  <p>Each team may enter once per policy sub-track.</p>
+</section>
+
+<section id="capabilities">
+  <h2>Capabilities tested</h2>
+  <p>Every task carries one of five labels, adapted from the dimensions of <a href="https://arxiv.org/abs/2607.04434">RoboDojo</a>.</p>
+  <dl class="rows">
+    <div><dt>Generalization</dt><dd>Unseen backgrounds, lighting, clutter, objects and layouts</dd></div>
+    <div><dt>Precision</dt><dd>Fine localization, smooth motion and stable contact under tight tolerances</dd></div>
+    <div><dt>Long-Horizon</dt><dd>Dependent steps, progress tracking and recovery from errors</dd></div>
+    <div><dt>Memory</dt><dd>The right action depends on a cue seen earlier</dd></div>
+    <div><dt>Open</dt><dd>A task kept secret until the final evaluation, solved zero-shot</dd></div>
+  </dl>
+</section>
+
+<section id="task-track">
+  <h2>Task Track</h2>
+  <h3>What a submission contains</h3>
+    <ul>
+      <li>A DigiArena scene, such as a 3DGS capture of a real space, or a shared public scene</li>
+      <li>The AgiBot G2 with the same cameras, observation format and action space in every task</li>
+      <li>A natural-language instruction and a success criterion over object states, checked on the server</li>
+      <li>A configuration space: which objects are randomized, and over which position and yaw ranges</li>
+      <li>A successful rollout from each of 100 sampled configurations, by any method, such as teleoperation or an LLM-written script</li>
+      <li>A use-case card of up to 150 words, and one capability label</li>
+    </ul>
+    <p>The 100 configurations are split at random: 50 become released demonstrations, 10 are for development and 40 are hidden tests. For Generalization tasks, 20 of the 40 tests draw backgrounds, lighting, clutter and objects from held-out pools. Demonstrations for Open tasks are released after the season.</p>
+  <h3>How tasks are accepted</h3>
+    <p>A task is accepted once all 100 rollouts succeed within its step limit, it passes review and it does not duplicate an earlier task. Organizers review every task, relabel those whose category does not fit, and reject ill-posed instructions or faulty success checks. If two tasks tie on score, the earlier submission wins.</p>
+</section>
+
+<section id="policy-track">
+  <h2>Policy Track</h2>
+  <h3>Rules for both sub-tracks</h3>
+    <ul>
+      <li>Policies receive camera images, proprioception and the instruction, but no privileged simulator state</li>
+      <li>Local computation must fit on one 24 GB GPU (RTX 4090 class)</li>
+      <li>Policies are frozen on May 16. The final evaluation runs without human intervention and with no wall-clock limit per episode</li>
+      <li>Teams declare their architecture and data sources, and may not train on test-configuration data</li>
+      <li>A policy that crashes or fails to connect in more than 5% of its episodes is disqualified. Otherwise crashes and timeouts count as failures</li>
+    </ul>
+  <p>Policies run on your own hardware and connect through the DigiArena SDK.</p>
+  <h3>Constrained and Unconstrained</h3>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Constrained</th><th>Unconstrained</th></tr></thead>
+      <tbody>
+        <tr><th>Method</th><td>One end-to-end network, unchanged on every task</td><td>Any, including planners, tools and per-task models</td></tr>
+        <tr><th>Pretraining</th><td>Any declared pretrained model, public or private</td><td>Any, declared</td></tr>
+        <tr><th>Task data</th><td>The 50 released demonstrations per task plus public data. Offline augmentation allowed, no new DigiArena data</td><td>Any DigiArena data, with a cloud-gym allocation per team</td></tr>
+        <tr><th>Task IDs</th><td>Not available</td><td>Available to per-task models</td></tr>
+        <tr><th>External model APIs</th><td>Not allowed</td><td>Allowed if declared, with costs reported</td></tr>
+      </tbody>
+    </table></div>
+</section>
+
+<section id="scoring">
+  <h2>Scoring</h2>
+  <h3>Policies</h3>
+  <p class="formula"><i>S<sub>p</sub></i> = mean over categories of mean task success</p>
+  <p>Each policy gets one attempt at each of a task’s 40 hidden test configurations. Categories count equally, however many tasks each has, and each sub-track is ranked on its own.</p>
+  <h3>Tasks</h3>
+  <p class="formula"><i>A<sub>t</sub></i> = 100 · <i>h<sub>t</sub></i> · (1 − <i>m<sub>t</sub></i>) · <i>w<sub>t</sub></i></p>
+  <p>A task scores high when the best policies solve it, most do not, and its ranking of policies agrees with other tasks in its category. A task that nobody solves, or that everybody solves, scores zero.</p>
+    <p>All terms are computed over the Constrained policies, official baselines included. <i>h<sub>t</sub></i> is the mean of the three highest success rates on task <i>t</i>, and <i>m<sub>t</sub></i> is the mean success rate. The weight is <i>w<sub>t</sub></i> = 0.5 + 0.5 max(0, <i>ρ<sub>t</sub></i>), where <i>ρ<sub>t</sub></i> is Kendall’s τ<sub>b</sub> between success on task <i>t</i> and each policy’s mean success on the other tasks of the category (all other tasks if there are fewer than three). Gaps of at most 5 percentage points count as ties, and <i>ρ<sub>t</sub></i> = 1 if a ranking is constant.</p>
+    <p>Policy scores come with 95% bootstrap intervals. Exact ties go to the higher worst-category score.</p>
+  <h3>Safeguards and re-runs</h3>
+    <p>Success is always computed on the server, so no score is self-reported. The development leaderboard allows three runs per team per day. After the final evaluation, the top five entries of each sub-track submit their frozen policies as containers, and the organizers re-run them. Re-run scores are final.</p>
+  <h3>Awards</h3>
+  <p>Best Policy in each sub-track. Best Task overall, and in each of the five categories. On-site awards are presented at the workshop. Prizes will be announced once sponsors are confirmed.</p>
+</section>
+
+<section id="season">
+  <h2>The 2027 season</h2>
+  <p>All challenge dates are Anywhere on Earth (AoE).</p>
+  <dl class="rows">
+    <div><dt>January 15</dt><dd>Launch. Registration opens. SDK, seed tasks and baselines released</dd></div>
+    <div><dt>January 15 to March 7</dt><dd>Task Track teams build and solve their tasks</dd></div>
+    <div><dt>March 8 to 21</dt><dd>Tasks are reviewed and the pool is frozen</dd></div>
+    <div><dt>March 22 to May 16</dt><dd>All tasks except Open are released. Policies freeze on May 16</dd></div>
+    <div><dt>May 17 to 26</dt><dd>Final evaluation. Every policy runs on every task</dd></div>
+    <div><dt>May 28</dt><dd>Results, finalists and Open tasks published</dd></div>
+    <div><dt>June 20 or 21</dt><dd>Workshop, half a day at CVPR in Seattle</dd></div>
+  </dl>
+  <h3>After the season</h3>
+  <ul>
+    <li><b>RoBLOCS-Core:</b> the tasks accepted in 2027, frozen for good. Train once and stay comparable.</li>
+    <li><b>RoBLOCS-Live:</b> new tasks keep arriving in quarterly batches. Policies are ranked on the four latest batches, zero-shot by default.</li>
+    <li><b>Joint report:</b> organizers and participating teams write up the season together on arXiv, within a month of the workshop.</li>
+  </ul>
+</section>
+
+<section id="data">
+  <h2>Data and licenses</h2>
+    <p>At launch we plan to release a seed suite of 12 organizer-built tasks with demonstrations, three per category except Open. Nine official baselines are trained under the Constrained rules: Fast-WAM, π<sub>0.5</sub>, OpenVLA-OFT, ACT, SmolVLA, InternW0-Δ, DM0.5, ImageWAM and DreamVLA.</p>
+    <p>Accepted tasks are released under CC BY 4.0 and code under Apache-2.0.</p>
+</section>
+
+<section id="conduct">
+  <h2>Content and privacy</h2>
+    <p>Tasks may not involve weapons, harm to people or animals, sexual or hateful content, or surveillance of individuals. Captured scenes must not show identifiable people, faces, license plates, documents or other personal data. Contributors need the right to capture and share the space, and must own or have rights to all assets. We collect only team names, affiliations and contact emails.</p>
+  <p>Questions about the rules? Write to <a href="mailto:linzili111666@sjtu.edu.cn">linzili111666@sjtu.edu.cn</a>.</p>
+</section>
+</main>
+
+<footer><p>RoBLOCS 2027</p><p><a href="index.html">Workshop home</a> <a href="https://cvpr.thecvf.com/Conferences/2027">CVPR 2027</a> <a href="https://digiarena.org">DigiArena</a></p></footer>
+</div>
+</body>
+</html>
